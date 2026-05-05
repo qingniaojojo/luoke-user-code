@@ -1,1 +1,2 @@
 -使用uniapp+vue3框架开发的洛克王国卡牌游戏资讯平台项目
+-尽量使用uniapp的组件库，如uni-ui、uni-app等

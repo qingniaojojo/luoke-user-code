@@ -1,16 +1,136 @@
 <template>
-	<view class="content">
-		<image class="logo" src="/static/logo.png"></image>
-		<view class="text-area">
-			<text class="title">{{title}}</text>
+	<view class="container">
+		<swiper class="banner-area" :indicator-dots="true" :autoplay="true" :interval="3000" :duration="500">
+			<swiper-item v-for="(item, index) in bannerList" :key="index">
+				<view class="banner-item"></view>
+			</swiper-item>
+		</swiper>
+		
+		<view class="nav-section">
+			<view class="nav-row">
+				<view class="nav-item" @click="goToPet">
+					<view class="nav-icon"></view>
+					<text class="nav-text">宠物</text>
+				</view>
+				<view class="nav-item">
+					<view class="nav-icon"></view>
+					<text class="nav-text">技能</text>
+				</view>
+				<view class="nav-item">
+					<view class="nav-icon"></view>
+					<text class="nav-text">道具</text>
+				</view>
+			</view>
+			<view class="nav-row">
+				<view class="nav-item">
+					<view class="nav-icon"></view>
+					<text class="nav-text">克制</text>
+				</view>
+				<view class="nav-item">
+					<view class="nav-icon"></view>
+					<text class="nav-text">性格</text>
+				</view>
+				<view class="nav-item">
+					<view class="nav-icon"></view>
+					<text class="nav-text">更多</text>
+				</view>
+			</view>
+		</view>
+		
+		<view class="tab-bar">
+			<view class="tab-item active">
+				<text class="tab-icon">🏠</text>
+			</view>
+			<view class="tab-item">
+				<text class="tab-icon">👤</text>
+			</view>
 		</view>
 	</view>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 
+const bannerList = ref([1, 2, 3])
+
+const goToPet = () => {
+	uni.navigateTo({
+		url: '/pages/pet/pet'
+	})
+}
 </script>
 
 <style lang="scss" scoped>
-	
+.container {
+	min-height: 100vh;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	padding: 40rpx 30rpx;
+
+	.banner-area {
+		width: 100%;
+		height: 400rpx;
+		border-radius: 20rpx;
+		margin-bottom: 80rpx;
+		overflow: hidden;
+
+		.banner-item {
+			width: 100%;
+			height: 100%;
+			background: #d3d3d3;
+		}
+	}
+
+	.nav-section {
+		display: flex;
+		flex-direction: column;
+		gap: 60rpx;
+
+		.nav-row {
+			display: flex;
+			justify-content: space-around;
+
+			.nav-item {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 20rpx;
+
+				.nav-icon {
+					width: 160rpx;
+					height: 160rpx;
+					background: #d3d3d3;
+					border-radius: 40rpx;
+				}
+
+				.nav-text {
+					font-size: 28rpx;
+					font-weight: bold;
+					color: #000;
+				}
+			}
+		}
+	}
+
+	.tab-bar {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		background: #d3d3d3;
+		display: flex;
+		justify-content: space-around;
+		padding: 20rpx 0;
+		padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+
+		.tab-item {
+			padding: 10rpx 40rpx;
+
+			.tab-icon {
+				font-size: 50rpx;
+			}
+		}
+	}
+}
 </style>
