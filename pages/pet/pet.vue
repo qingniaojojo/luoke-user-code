@@ -15,18 +15,28 @@
 				<text class="search-icon">🔍</text>
 			</view>
 			<view class="filter-btn">属性</view>
-			<view class="filter-btn">形态</view>
 		</view>
 		
 		<view class="pet-grid">
-			<view class="pet-card" v-for="i in 18" :key="i">
-				<view class="pet-avatar">ddd</view>
+			<view class="pet-card" v-for="item in petListData" :key="item._id">
+				<view class="pet-avatar">
+					<image :src="item.picurl" mode="aspectFit"></image>
+				</view>
 				<view class="pet-info">
-					<text class="pet-name">宠物名字</text>
+					<text class="pet-name">{{ item.cwname }}</text>
 					<view class="pet-tags">
-						<view class="pet-tag">属性</view>
-						<view class="pet-tag">属性</view>
+					<view class="pet-tag" v-if="!item.Fsxid[0].picurl">
+						<image :src="item.classid[0].picurl" mode="aspectFill"></image>
 					</view>
+					<template v-else>
+						<view class="pet-tag">
+							<image :src="item.classid[0].picurl" mode="aspectFill"></image>
+						</view>
+						<view class="pet-tag">
+							<image :src="item.Fsxid[0].picurl" mode="aspectFill"></image>
+						</view>
+					</template>
+				</view>
 				</view>
 			</view>
 		</view>
@@ -35,12 +45,25 @@
 
 <script setup>
 import { ref } from 'vue'
+import { showToast } from '../../utils/common';
+const petListData = ref([]);
+const cloudPet = uniCloud.importObject("client-bizhi-classify");
 
+// 获取宠物列表
+const getPetList = async () => {
+	let {errCode,errMsg,data} = await cloudPet.list();
+	if(errCode!==0) return showToast({title:errMsg});
+	petListData.value = data;
+	console.log(errCode,errMsg,data);
+}
+getPetList();
+// 返回首页
 const goBack = () => {
 	uni.navigateTo({
 		url: '/pages/index/index'
 	})
 }
+//下拉刷新，一次加载的数据，其余数据对齐，属性查询模块。
 </script>
 
 <style lang="scss" scoped>
@@ -75,7 +98,7 @@ const goBack = () => {
 		display: flex;
 		align-items: center;
 		padding: 0 30rpx 30rpx;
-		gap: 20rpx;
+		gap: 40rpx;
 		.search-box {
 			flex: 1;
 			height: 80rpx;
@@ -99,22 +122,27 @@ const goBack = () => {
 	.pet-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		padding: 10rpx;
+		padding: 8rpx;
 		gap: 10rpx;
 		.pet-card {
 			height: 380rpx;
-			width: 195rpx;
+			width: 214rpx;
 			background: #d3d3d3;
 			border-radius: 15rpx;
-			padding: 20rpx;
+			padding: 10rpx;
 			display: flex;
 			flex-direction: column;
-			gap: 15rpx;
+			gap: 10rpx;
 			.pet-avatar {
 				width: 100%;
-				height: 300rpx;
+				height: 100%;
 				background: #d3d3d3;
 				border-radius: 15rpx;
+				overflow: hidden;
+				image {
+					width: 100%;
+					height: 100%;
+				}
 			}
 
 			.pet-info {
@@ -142,6 +170,11 @@ const goBack = () => {
 						display: flex;
 						align-items: center;
 						justify-content: center;
+						overflow: hidden;
+						image {
+							width: 100%;
+							height: 100%;
+						}
 					}
 				}
 			}

@@ -51,8 +51,7 @@
 <script setup>
 import { ref } from 'vue'
 
-const bannerList = ref([1, 2, 3])
-
+const bannerList = ref([1, 2, 3]);
 const goToPet = () => {
 	uni.navigateTo({
 		url: '/pages/pet/pet'
@@ -67,14 +66,12 @@ const goToPet = () => {
 	display: flex;
 	flex-direction: column;
 	padding: 40rpx 30rpx;
-
 	.banner-area {
 		width: 100%;
 		height: 400rpx;
 		border-radius: 20rpx;
 		margin-bottom: 80rpx;
 		overflow: hidden;
-
 		.banner-item {
 			width: 100%;
 			height: 100%;
@@ -86,24 +83,20 @@ const goToPet = () => {
 		display: flex;
 		flex-direction: column;
 		gap: 60rpx;
-
 		.nav-row {
 			display: flex;
 			justify-content: space-around;
-
 			.nav-item {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
 				gap: 20rpx;
-
 				.nav-icon {
 					width: 160rpx;
 					height: 160rpx;
 					background: #d3d3d3;
 					border-radius: 40rpx;
 				}
-
 				.nav-text {
 					font-size: 28rpx;
 					font-weight: bold;
@@ -123,10 +116,8 @@ const goToPet = () => {
 		justify-content: space-around;
 		padding: 20rpx 0;
 		padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
-
 		.tab-item {
 			padding: 10rpx 40rpx;
-
 			.tab-icon {
 				font-size: 50rpx;
 			}
