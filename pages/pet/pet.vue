@@ -45,25 +45,59 @@
 
 <script setup>
 import { ref } from 'vue'
+import { onReachBottom } from '@dcloudio/uni-app'
 import { showToast } from '../../utils/common';
 const petListData = ref([]);
 const cloudPet = uniCloud.importObject("client-bizhi-classify");
+const page = ref(1);
+const pageSize = 12;
+const loading = ref(false);
+const hasMore = ref(true);
 
 // 获取宠物列表
-const getPetList = async () => {
-	let {errCode,errMsg,data} = await cloudPet.list();
-	if(errCode!==0) return showToast({title:errMsg});
-	petListData.value = data;
-	console.log(errCode,errMsg,data);
+const getPetList = async (isLoadMore = false) => {//isLoadMore 是否加载更多
+	if (loading.value || !hasMore.value) return;
+	loading.value = true;
+	try {
+		let { errCode, errMsg, data } = await cloudPet.list({
+			page: page.value,
+			pageSize: pageSize
+		});
+		if (errCode !== 0) {
+			showToast({ title: errMsg });
+			return;
+		}
+		if (isLoadMore) {
+			petListData.value = [...petListData.value, ...data];
+		} else {
+			petListData.value = data;
+		}
+		if (data.length < pageSize) {
+			hasMore.value = false;
+		}
+		console.log('返回数据:', data, '长度:', data.length);
+	} catch (e) {
+		console.error(e);
+	} finally {
+		loading.value = false;
+	}
 }
 getPetList();
+
+// 触底加载更多
+onReachBottom(() => {
+	if (!loading.value && hasMore.value) {
+		page.value++;
+		getPetList(true);
+	}
+});
+
 // 返回首页
 const goBack = () => {
 	uni.navigateTo({
 		url: '/pages/index/index'
 	})
 }
-//下拉刷新，一次加载的数据，其余数据对齐，属性查询模块。
 </script>
 
 <style lang="scss" scoped>
