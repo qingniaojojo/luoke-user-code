@@ -54,7 +54,7 @@ const pageSize = 12;
 const loading = ref(false);
 const hasMore = ref(true);
 
-// 获取宠物列表
+// 获取宠物列表我
 const getPetList = async (isLoadMore = false) => {//isLoadMore 是否加载更多
 	if (loading.value || !hasMore.value) return;
 	loading.value = true;
