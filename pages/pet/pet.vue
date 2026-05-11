@@ -1,6 +1,5 @@
 <template>
 	<view class="container">
-		<!-- 页面头部区域：返回按钮、标题、菜单按钮 -->
 		<view class="header">
 			<view class="back-btn" @click="goBack">
 				<text class="back-icon">←</text>
@@ -11,7 +10,6 @@
 			</view>
 		</view>
 		
-		<!-- 搜索和筛选栏：搜索框、属性筛选按钮 -->
 		<view class="filter-bar">
 			<view class="search-box">
 				<text class="search-icon">🔍</text>
@@ -20,22 +18,17 @@
 			<view class="filter-btn">属性</view>
 		</view>
 		
-		<!-- 宠物网格列表：展示筛选后的宠物卡片 -->
 		<view class="pet-grid">
-			<view class="pet-card" v-for="item in filteredPetList" :key="item._id">
-				<!-- 宠物头像区域 -->
+			<view class="pet-card" v-for="item in filteredPetList" :key="item._id" @click="goToPetDetail(item)">
 				<view class="pet-avatar">
 					<image :src="item.picurl" mode="aspectFit"></image>
 				</view>
-				<!-- 宠物信息区域：名字、属性标签 -->
 				<view class="pet-info">
 					<text class="pet-name">{{ item.cwname }}</text>
 					<view class="pet-tags">
-					<!-- 单属性标签（仅主属性） -->
 					<view class="pet-tag" v-if="!item.Fsxid[0].picurl">
 						<image :src="item.classid[0].picurl" mode="aspectFill"></image>
 					</view>
-					<!-- 双属性标签（主属性+副属性） -->
 					<template v-else>
 						<view class="pet-tag">
 							<image :src="item.classid[0].picurl" mode="aspectFill"></image>
@@ -56,17 +49,14 @@ import { ref, computed } from 'vue'
 import { onReachBottom } from '@dcloudio/uni-app'
 import { showToast } from '../../utils/common';
 
-// ==================== 数据定义区域 ====================
-const petListData = ref([]); // 宠物列表原始数据
-const cloudPet = uniCloud.importObject("client-bizhi-classify"); // 云函数对象
-const page = ref(1); // 当前页码
-const pageSize = 12; // 每页显示数量
-const loading = ref(false); // 加载中状态
-const hasMore = ref(true); // 是否还有更多数据
-const searchKeyword = ref(''); // 搜索关键词
+const petListData = ref([]);
+const cloudPet = uniCloud.importObject("client-bizhi-classify");
+const page = ref(1);
+const pageSize = 12;
+const loading = ref(false);
+const hasMore = ref(true);
+const searchKeyword = ref('');
 
-// ==================== 计算属性区域 ====================
-// 过滤后的宠物列表：根据搜索关键词实时筛选
 const filteredPetList = computed(() => {
 	if (!searchKeyword.value.trim()) {
 		return petListData.value;
@@ -76,8 +66,6 @@ const filteredPetList = computed(() => {
 	);
 });
 
-// ==================== 数据获取区域 ====================
-// 获取宠物列表
 const getPetList = async (isLoadMore = false) => {
 	if (loading.value || !hasMore.value) return;
 	loading.value = true;
@@ -104,10 +92,8 @@ const getPetList = async (isLoadMore = false) => {
 		loading.value = false;
 	}
 }
-getPetList(); // 页面初始化时加载数据
+getPetList();
 
-// ==================== 生命周期事件 ====================
-// 触底加载更多数据
 onReachBottom(() => {
 	if (!loading.value && hasMore.value) {
 		page.value++;
@@ -115,35 +101,35 @@ onReachBottom(() => {
 	}
 });
 
-// ==================== 事件处理区域 ====================
-// 返回首页
 const goBack = () => {
 	uni.navigateTo({
 		url: '/pages/index/index'
 	})
 }
 
-// 回车搜索
+const goToPetDetail = (item) => {
+	uni.navigateTo({
+		url: `/pages/pet/petdata/petdata?id=${item._id}`
+	})
+}
+
 const handleSearch = () => {
 	if (searchKeyword.value.trim()) {
 		showToast({ title: `正在搜索: ${searchKeyword.value}` });
 	}
 }
 
-// 输入框输入事件
 const handleInput = () => {
 }
 </script>
 
 <style lang="scss" scoped>
-// 容器样式：全屏高度、白色背景、垂直布局
 .container {
 	min-height: 100vh;
 	background: #fff;
 	display: flex;
 	flex-direction: column;
 	
-	// 头部区域样式
 	.header {
 		display: flex;
 		align-items: center;
@@ -169,7 +155,6 @@ const handleInput = () => {
 		}
 	}
 
-	// 搜索筛选栏样式
 	.filter-bar {
 		display: flex;
 		align-items: center;
@@ -205,7 +190,6 @@ const handleInput = () => {
 		}
 	}
 
-	// 宠物网格布局样式
 	.pet-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);

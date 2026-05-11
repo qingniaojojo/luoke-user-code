@@ -1,5 +1,5 @@
 {
-	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+	"pages": [
 		{
 			"path": "pages/index/index",
 			"style": {
@@ -10,6 +10,13 @@
 			"path": "pages/pet/pet",
 			"style": {
 				"navigationBarTitleText": "宠物",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/pet/petdata/petdata",
+			"style": {
+				"navigationBarTitleText": "宠物详情",
 				"navigationStyle": "custom"
 			}
 		}
