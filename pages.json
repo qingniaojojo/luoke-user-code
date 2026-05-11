@@ -19,6 +19,13 @@
 				"navigationBarTitleText": "宠物详情",
 				"navigationStyle": "custom"
 			}
+		},
+		{
+			"path": "pages/skills/skill",
+			"style": {
+				"navigationBarTitleText": "技能",
+				"navigationStyle": "custom"
+			}
 		}
 	],
 	"globalStyle": {

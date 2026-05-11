@@ -12,7 +12,7 @@
 					<view class="nav-icon"></view>
 					<text class="nav-text">宠物</text>
 				</view>
-				<view class="nav-item">
+				<view class="nav-item" @click="goToSkill">
 					<view class="nav-icon"></view>
 					<text class="nav-text">技能</text>
 				</view>
@@ -55,6 +55,11 @@ const bannerList = ref([1, 2, 3]);
 const goToPet = () => {
 	uni.navigateTo({
 		url: '/pages/pet/pet'
+	})
+}
+const goToSkill = () => {
+	uni.navigateTo({
+		url: '/pages/skills/skill'
 	})
 }
 </script>
