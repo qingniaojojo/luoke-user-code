@@ -47,7 +47,7 @@
 							</view>
 							<text class="skill-name">{{ skill.jnmc || '技能名称' }}</text>
 							<view class="skill-stars">
-								<text v-for="i in 3" :key="i">★</text>
+								<text v-for="i in getStarCount(skill.pp)" :key="i">★</text>
 							</view>
 							<text class="skill-pp">PP {{ skill.pp || 0 }}</text>
 						</view>
@@ -75,6 +75,10 @@ const radarData = ref([
 	{ label: '精力', value: 100 }
 ]);
 const totalValue = ref(600);
+
+const getStarCount = (pp) => {
+	return Math.min(pp || 0, 10);
+};
 
 const cloudPet = uniCloud.importObject("client-bizhi-classify");
 
@@ -116,7 +120,7 @@ const drawRadar = () => {
 	const height = canvasHeightPx;
 	const centerX = width / 2;
 	const centerY = height / 2;
-	const radius = Math.min(width, height) / 3.5;
+	const radius = Math.min(width, height) / 3.3;
 	const count = 6;
 	
 	ctx.clearRect(0, 0, width, height);
@@ -150,21 +154,22 @@ const drawRadar = () => {
 		ctx.setLineWidth(1);
 		ctx.stroke();
 		
-		const labelX = centerX + (radius + 20) * Math.cos(angle);
-		const labelY = centerY + (radius + 20) * Math.sin(angle);
+		const labelX = centerX + (radius + 22) * Math.cos(angle);
+		const labelY = centerY + (radius + 22) * Math.sin(angle);
 		ctx.setFillStyle('#333');
-		ctx.setFontSize(10);
+		ctx.setFontSize(12);
 		ctx.setTextAlign('center');
 		ctx.setTextBaseline('middle');
 		ctx.fillText(radarData.value[i].label, labelX, labelY);
-		ctx.fillText(radarData.value[i].value, labelX, labelY + 12);
+		ctx.setFontSize(12);
+		ctx.fillText(radarData.value[i].value, labelX, labelY + 13);
 	}
 	
 	ctx.beginPath();
 	for (let i = 0; i < count; i++) {
 		const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
 		const value = radarData.value[i].value;
-		const maxValue = 150;
+		const maxValue = 210;
 		const x = centerX + (radius * Math.min(value, maxValue) / maxValue) * Math.cos(angle);
 		const y = centerY + (radius * Math.min(value, maxValue) / maxValue) * Math.sin(angle);
 		if (i === 0) {
@@ -245,7 +250,7 @@ onMounted(() => {
 		
 		.top-section {
 			display: flex;
-			gap: 30rpx;
+			gap: 10rpx;
 			
 			.pet-image {
 				flex: 1;
@@ -268,7 +273,7 @@ onMounted(() => {
 				flex: 1;
 				height: 400rpx;
 				background: linear-gradient(145deg, #ffffff, #e6e6e6);
-				border-radius: 20rpx;
+				border-radius: 10rpx;
 				display: flex;
 				flex-direction: column;
 				align-items: center;
@@ -277,13 +282,13 @@ onMounted(() => {
 				box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
 				
 				.radar-canvas {
-					width: 280rpx;
-					height: 280rpx;
+					width: 300rpx;
+					height: 300rpx;
 					display: block;
 				}
 				
 				.total-value {
-					margin-top: 10rpx;
+					margin-top: 5rpx;
 					font-size: 26rpx;
 					color: #666;
 					font-weight: 500;
