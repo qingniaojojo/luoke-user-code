@@ -1,8 +1,8 @@
 <template>
 	<view class="container">
 		<swiper class="banner-area" :indicator-dots="true" :autoplay="true" :interval="3000" :duration="500">
-			<swiper-item v-for="(item, index) in bannerList" :key="index">
-				<view class="banner-item"></view>
+			<swiper-item v-for="(item, index) in bannerList" :key="index" @click="handleBannerClick(item)">
+				<image class="banner-item" :src="item.picurl" mode="aspectFill"></image>
 			</swiper-item>
 		</swiper>
 		
@@ -49,9 +49,35 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 
-const bannerList = ref([1, 2, 3]);
+const bannerList = ref([]);
+const bannerCloudObj = uniCloud.importObject("client-activity-banner", {customUI: true});
+
+const getBannerList = async () => {
+	try {
+		let { errCode, errMsg, data } = await bannerCloudObj.list();
+		if (errCode === 0) {
+			bannerList.value = data || [];
+		}
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+const handleBannerClick = (item) => {
+	if (item.target === 'self' && item.url) {
+		uni.navigateTo({
+			url: item.url
+		})
+	} else if (item.target === 'miniprogram' && item.appid) {
+		uni.navigateToMiniProgram({
+			appId: item.appid,
+			path: item.url || ''
+		})
+	}
+}
+
 const goToPet = () => {
 	uni.navigateTo({
 		url: '/pages/pet/pet'
@@ -62,6 +88,10 @@ const goToSkill = () => {
 		url: '/pages/skills/skill'
 	})
 }
+
+onMounted(() => {
+	getBannerList();
+})
 </script>
 
 <style lang="scss" scoped>
@@ -80,7 +110,6 @@ const goToSkill = () => {
 		.banner-item {
 			width: 100%;
 			height: 100%;
-			background: #d3d3d3;
 		}
 	}
 
