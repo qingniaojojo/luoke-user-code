@@ -41,7 +41,7 @@
 			<view class="tab-item active">
 				<text class="tab-icon">🏠</text>
 			</view>
-			<view class="tab-item">
+			<view class="tab-item" @click="goToUserCenter">
 				<text class="tab-icon">👤</text>
 			</view>
 		</view>
@@ -50,6 +50,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { store, mutations } from '@/uni_modules/uni-id-pages/common/store.js'
 
 const bannerList = ref([]);
 const bannerCloudObj = uniCloud.importObject("client-activity-banner", {customUI: true});
@@ -89,8 +90,21 @@ const goToSkill = () => {
 	})
 }
 
+const goToUserCenter = async () => {
+	if (!store.userInfo._id) {
+		uni.navigateTo({
+			url: '/uni_modules/uni-id-pages/pages/login/login-withoutpwd'
+		})
+	} else {
+		uni.navigateTo({
+			url: '/uni_modules/uni-id-pages/pages/userinfo/userinfo?showLoginManage=true'
+		})
+	}
+}
+
 onMounted(() => {
 	getBannerList();
+	mutations.updateUserInfo();
 })
 </script>
 
