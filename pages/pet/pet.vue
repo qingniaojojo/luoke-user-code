@@ -28,17 +28,14 @@
 				<view class="pet-info">
 					<text class="pet-name">{{ item.cwname }}</text>
 					<view class="pet-tags">
-					<view class="pet-tag" v-if="!item.Fsxid[0].picurl">
+					<!-- 显示主属性 -->
+					<view class="pet-tag" v-if="item.classid && item.classid[0] && item.classid[0].picurl">
 						<image :src="item.classid[0].picurl" mode="aspectFill"></image>
 					</view>
-					<template v-else>
-						<view class="pet-tag">
-							<image :src="item.classid[0].picurl" mode="aspectFill"></image>
-						</view>
-						<view class="pet-tag">
-							<image :src="item.Fsxid[0].picurl" mode="aspectFill"></image>
-						</view>
-					</template>
+					<!-- 显示副属性 -->
+					<view class="pet-tag" v-if="item.Fsxid && item.Fsxid[0] && item.Fsxid[0].picurl">
+						<image :src="item.Fsxid[0].picurl" mode="aspectFill"></image>
+					</view>
 				</view>
 				</view>
 			</view>
