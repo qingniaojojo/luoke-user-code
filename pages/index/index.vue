@@ -16,21 +16,21 @@
 					<view class="nav-icon"></view>
 					<text class="nav-text">技能</text>
 				</view>
-				<view class="nav-item">
+				<view class="nav-item" @click="showComingSoon">
 					<view class="nav-icon"></view>
 					<text class="nav-text">道具</text>
 				</view>
 			</view>
 			<view class="nav-row">
-				<view class="nav-item">
+				<view class="nav-item" @click="showComingSoon">
 					<view class="nav-icon"></view>
 					<text class="nav-text">克制</text>
 				</view>
-				<view class="nav-item">
+				<view class="nav-item" @click="showComingSoon">
 					<view class="nav-icon"></view>
 					<text class="nav-text">性格</text>
 				</view>
-				<view class="nav-item">
+				<view class="nav-item" @click="showComingSoon">
 					<view class="nav-icon"></view>
 					<text class="nav-text">更多</text>
 				</view>
@@ -87,6 +87,13 @@ const goToPet = () => {
 const goToSkill = () => {
 	uni.navigateTo({
 		url: '/pages/skills/skill'
+	})
+}
+const showComingSoon = () => {
+	uni.showToast({
+		title: '尽情期待',
+		icon: 'none',
+		duration: 1000
 	})
 }
 
