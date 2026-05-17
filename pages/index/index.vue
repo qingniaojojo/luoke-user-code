@@ -39,10 +39,10 @@
 		
 		<view class="tab-bar">
 			<view class="tab-item active">
-				<text class="tab-icon">🏠</text>
+				<image class="tab-icon" src="/static/home-icon.png" mode="aspectFit"></image>
 			</view>
 			<view class="tab-item" @click="goToUserCenter">
-				<text class="tab-icon">👤</text>
+				<image class="tab-icon" src="/static/user-icon.png" mode="aspectFit"></image>
 			</view>
 		</view>
 	</view>
@@ -175,6 +175,8 @@ onMounted(() => {
 			padding: 10rpx 40rpx;
 			.tab-icon {
 				font-size: 50rpx;
+				width: 50rpx;
+				height: 50rpx;
 			}
 		}
 	}
