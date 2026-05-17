@@ -14,6 +14,10 @@
 			<view class="top-section">
 				<view class="pet-image">
 					<image :src="petInfo.picurl || ''" mode="aspectFit"></image>
+					<view class="pet-info-bottom" v-if="petInfo.sort !== undefined">
+						<text class="sort-label">序列号:</text>
+						<text class="sort-value">{{ petInfo.sort }}</text>
+					</view>
 				</view>
 				<view class="radar-section">
 					<canvas canvas-id="radarCanvas" class="radar-canvas"></canvas>
@@ -25,11 +29,14 @@
 			</view>
 			
 			<view class="pet-attrs">
-				<view class="section-title">属性详情</view>
-				<view class="attr-list">
-					<view class="attr-item" v-for="(item, index) in radarData" :key="index">
-						<text class="attr-label">{{ item.label }}</text>
-						<text class="attr-value">{{ item.value }}</text>
+				<view class="section-title">特性</view>
+				<view class="trait-card">
+					<view class="trait-image">
+						<image :src="petInfo.txzimg || ''" mode="aspectFit" v-if="petInfo.txzimg"></image>
+					</view>
+					<view class="trait-content">
+						<text class="trait-name">特性</text>
+						<text class="trait-desc">{{ petInfo.description || '暂无特性描述' }}</text>
 					</view>
 				</view>
 			</view>
@@ -258,6 +265,7 @@ onMounted(() => {
 				background: linear-gradient(145deg, #ffffff, #e6e6e6);
 				border-radius: 20rpx;
 				display: flex;
+				flex-direction: column;
 				align-items: center;
 				justify-content: center;
 				overflow: hidden;
@@ -265,7 +273,25 @@ onMounted(() => {
 				
 				image {
 					width: 90%;
-					height: 90%;
+					height: 80%;
+				}
+				
+				.pet-info-bottom {
+					padding: 10rpx 20rpx;
+					display: flex;
+					align-items: center;
+					gap: 8rpx;
+					
+					.sort-label {
+						font-size: 24rpx;
+						color: #666;
+					}
+					
+					.sort-value {
+						font-size: 28rpx;
+						font-weight: bold;
+						color: #6496ff;
+					}
 				}
 			}
 			
@@ -319,29 +345,44 @@ onMounted(() => {
 				margin-bottom: 20rpx;
 			}
 			
-			.attr-list {
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
+			.trait-card {
+				display: flex;
 				gap: 20rpx;
+				align-items: center;
+				background: linear-gradient(135deg, rgba(100, 150, 255, 0.1) 0%, rgba(100, 150, 255, 0.05) 100%);
+				border-radius: 15rpx;
+				padding: 25rpx;
 				
-				.attr-item {
-					background: rgba(100, 150, 255, 0.1);
-					border-radius: 15rpx;
-					padding: 20rpx;
+				.trait-image {
+					width: 120rpx;
+					height: 120rpx;
+					flex-shrink: 0;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					
+					image {
+						width: 100%;
+						height: 100%;
+					}
+				}
+				
+				.trait-content {
+					flex: 1;
 					display: flex;
 					flex-direction: column;
-					align-items: center;
 					gap: 10rpx;
 					
-					.attr-label {
-						font-size: 24rpx;
-						color: #666;
+					.trait-name {
+						font-size: 28rpx;
+						font-weight: bold;
+						color: #333;
 					}
 					
-					.attr-value {
-						font-size: 36rpx;
-						font-weight: bold;
-						color: #6496ff;
+					.trait-desc {
+						font-size: 24rpx;
+						color: #666;
+						line-height: 1.5;
 					}
 				}
 			}
