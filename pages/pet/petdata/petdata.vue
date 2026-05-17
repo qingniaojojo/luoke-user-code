@@ -104,7 +104,7 @@ const getPetDetail = async (id) => {
 				{ label: '魔攻', value: data.wuli[0].mogong || 0 },
 				{ label: '魔防', value: data.wuli[0].mofang || 0 },
 				{ label: '速度', value: data.wuli[0].sudu || 0 },
-				{ label: '精力', value: data.wuli[0].jingli || 0 }
+				{ label: '生命', value: data.wuli[0].jingli || 0 }
 			];
 			totalValue.value = radarData.value.reduce((sum, item) => sum + item.value, 0);
 		}

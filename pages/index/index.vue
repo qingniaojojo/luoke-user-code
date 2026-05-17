@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<swiper class="banner-area" :indicator-dots="true" :autoplay="true" :interval="3000" :duration="500">
+		<swiper class="banner-area" :indicator-dots="true" :autoplay="true" :interval="3000" :duration="500" :circular="true">
 			<swiper-item v-for="(item, index) in bannerList" :key="index" @click="handleBannerClick(item)">
 				<image class="banner-item" :src="item.picurl" mode="aspectFill"></image>
 			</swiper-item>
