@@ -17,7 +17,7 @@
 			</view>
 		</view>
 		
-		<scroll-view class="skill-list" scroll-y @scrolltolower="loadMore">
+		<view class="skill-list">
 			<view class="skill-item" v-for="item in filteredSkillList" :key="item._id">
 				<image class="skill-icon" :src="item.picurl" mode="aspectFill" v-if="item.picurl"></image>
 				<view class="skill-icon-box" v-else></view>
@@ -44,12 +44,13 @@
 			<view class="no-more-tip" v-if="!hasMore && skillList.length > 0">
 				<text>没有更多了</text>
 			</view>
-		</scroll-view>
+		</view>
 	</view>
 </template>
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { onReachBottom } from '@dcloudio/uni-app'
 
 const cloudPet = uniCloud.importObject('client-bizhi-classify')
 
@@ -79,9 +80,12 @@ const loadSkillList = async (isRefresh = false) => {
 	loading.value = true
 	
 	try {
-		let currentPage = isRefresh ? 1 : page.value
+		if (isRefresh) {
+			page.value = 1
+		}
+		
 		let result = await cloudPet.getSkillList({
-			page: currentPage,
+			page: page.value,
 			pageSize: pageSize
 		})
 		
@@ -99,9 +103,6 @@ const loadSkillList = async (isRefresh = false) => {
 			}
 			
 			hasMore.value = result.data.length >= pageSize
-			if (!isRefresh) {
-				page.value++
-			}
 		}
 	} catch (e) {
 		console.error(e)
@@ -116,9 +117,14 @@ const loadSkillList = async (isRefresh = false) => {
 
 const loadMore = () => {
 	if (hasMore.value && !loading.value) {
+		page.value++
 		loadSkillList(false)
 	}
 }
+
+onReachBottom(() => {
+	loadMore()
+})
 
 onMounted(() => {
 	loadSkillList(true)
@@ -185,7 +191,7 @@ onMounted(() => {
 }
 
 .skill-list {
-	flex: 1;
+	padding: 20rpx 0;
 	padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
 	.skill-item {
 		display: flex;
